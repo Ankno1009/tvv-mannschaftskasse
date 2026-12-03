@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mannschaftskasse TVV</title>
+<style>
+/* Ruhige Vereins-Übersicht: Kopf mit Menü, Kennzahlen-Kacheln, Tabellen. */
+:root {
+  --bg: #f6f7f5; --panel: #ffffff; --fg: #1d231f; --muted: #5f6a63; --line: #dde2dd;
+  --debt: #b3261e; --credit: #1f7a45; --accent: #2f5d46;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --radius: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131714; --panel: #1b201c; --fg: #e8ece9; --muted: #9aa59e; --line: #2c342e;
+    --debt: #ff8a80; --credit: #6fcf97; --accent: #8cc7a6; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: max(20px, env(safe-area-inset-top, 0px)) 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+.topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; text-wrap: balance; }
+h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 600; }
+.lead { margin: 6px 0 0; color: var(--muted); }
+.note { margin: 4px 0 0; color: var(--muted); font-size: .85rem; }
+.menu { position: relative; flex: none; }
+.burger { width: 42px; height: 42px; display: grid; place-content: center; gap: 4px; padding: 0; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); color: var(--fg); }
+.burger span { display: block; width: 18px; height: 2px; border-radius: 1px; background: currentColor; }
+.burger:hover, .burger[aria-expanded="true"] { border-color: var(--muted); }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(300px, 82vw); display: grid; padding: 6px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(0,0,0,.16); }
+.menu-list button { text-align: left; font: inherit; color: var(--fg); background: none; border: 0; border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+.menu-list button:hover { background: var(--bg); }
+.menu-list button[aria-current="page"] { font-weight: 600; background: var(--bg); }
+.view { display: grid; gap: 28px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { min-width: 0; display: grid; gap: 4px; align-content: start; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.tile--netto { border-color: var(--accent); }
+.label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.big { font-family: var(--serif); font-size: 1.9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.debt { color: var(--debt); }
+.credit { color: var(--credit); }
+.empty { color: var(--muted); }
+.late { color: var(--debt); font-weight: 600; }
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: .75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; }
+td.text { white-space: normal; min-width: 14em; }
+.dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; margin-right: .5em; background: var(--line); vertical-align: .08em; }
+tr.row-debt .dot { background: var(--debt); }
+tr.row-credit .dot { background: var(--credit); }
+.filterrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filterrow label { font-size: .85rem; color: var(--muted); }
+select { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; max-width: 100%; }
+.rules { margin: 0; color: var(--muted); font-size: .85rem; max-width: 65ch; }
+.kat td { white-space: normal; }
+.kat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.kat-grid ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; max-width: 65ch; }
+.error { color: var(--debt); }
+footer { color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <h1>Mannschaftskasse TVV</h1>
+      <div class="menu" id="menu">
+        <button type="button" class="burger" id="menu-knopf" aria-expanded="false" aria-controls="menu-liste" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+        <nav class="menu-list" id="menu-liste" aria-label="Ansicht wählen" hidden>
+          <button type="button" data-ziel="uebersicht">Kassenstand</button>
+          <button type="button" data-ziel="verlauf">Verlauf: Ein-/Auszahlungen und Schulden</button>
+          <button type="button" data-ziel="strafenkatalog">Strafenkatalog</button>
+        </nav>
+      </div>
+    </div>
+    <p class="lead" id="lead">Lade Kassenstand …</p>
+  </header>
+
+  <section class="view" id="uebersicht">
+    <div class="tiles">
+      <div class="tile">
+        <span class="label">Kassenbestand</span>
+        <span class="big" id="bargeld">–</span>
+        <span class="note">Bargeld in der Kasse · aktualisiert <span id="bargeld-datum">–</span></span>
+      </div>
+      <div class="tile tile--netto">
+        <span class="label">Netto</span>
+        <span class="big" id="netto">–</span>
+        <span class="note">Kassenbestand − Guthaben + Schulden · aktualisiert <span id="netto-datum">–</span></span>
+      </div>
+      <div class="tile">
+        <span class="label">Guthaben der Spieler</span>
+        <span class="big credit" id="guthaben">–</span>
+        <span class="note">Schon eingezahlt, wird mit neuen Strafen verrechnet</span>
+      </div>
+      <div class="tile">
+        <span class="label">Offene Schulden</span>
+        <span class="big debt" id="schulden">–</span>
+        <span class="note">Noch nicht bezahlte Strafen</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>Wer schuldet was?</h2>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Spieler</th><th class="num">Schulden</th><th class="num">Guthaben</th><th>Begleichen bis</th><th>Zuletzt aktualisiert</th></tr>
+        </thead>
+        <tbody id="spieler-tabelle"></tbody>
+      </table>
+    </div>
+    <p class="rules">Jeder muss mindestens einmal im Monat schuldenfrei sein. Wer einen ganzen Monat nie schuldenfrei war, dem werden die Schulden verdoppelt. „Begleichen bis“ ist deshalb das Ende des Monats nach dem letzten Tag, an dem man schuldenfrei war. Wer im Plus ist, hat keine Frist. Zahlungen und Fragen an Andi (Kassenwart).</p>
+  </section>
+
+  <section class="view" id="verlauf" hidden>
+    <div>
+      <h2>Verlauf</h2>
+      <p class="note">Alle Buchungen seit Hallenstart, neueste oben. Konto: + neue Schulden, − Zahlung oder Guthaben. Stand danach: + Schulden, − Guthaben. Kasse: was tatsächlich in die Kasse kam oder rausging.</p>
+    </div>
+    <div class="filterrow">
+      <label for="verlauf-filter">Anzeigen</label>
+      <select id="verlauf-filter">
+        <option value="">Alle Buchungen</option>
+        <option value="__kasse">Nur Ein- und Auszahlungen der Kasse</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Datum</th><th>Spieler</th><th>Buchung</th><th class="num">Konto</th><th class="num">Stand danach</th><th class="num">Kasse</th><th class="num">Kasse danach</th></tr>
+        </thead>
+        <tbody id="verlauf-tabelle"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view kat" id="strafenkatalog" hidden>
+    <div>
+      <h2>Strafenkatalog TVV 2026</h2>
+      <p class="note">Aktuelle Fassung mit den Ergänzungen vom November 2026.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Vergehen</th><th>Strafe</th><th>Hinweis</th></tr></thead>
+        <tbody>
+          <tr><td>Fehlen ohne Absage</td><td>Spiel 50 € · Training 20 € · Sitzung 20 €</td><td>Absage mind. 30 min vor Beginn bzw. Treffpunkt</td></tr>
+          <tr><td>Nicht an Umfrage teilgenommen</td><td>5 €</td><td>Abstimmen bis 30 min vor Trainingsbeginn, auch wenn man kommt. Gilt nur, wenn die Umfrage mind. 2 h vorher in der Gruppe ist</td></tr>
+          <tr><td>Verspätung</td><td>Spiel/Abfahrt 2 €/min · Training/Sitzung 1 €/min</td><td>Höchstens so viel wie Fehlen ohne Absage (50 € / 20 €)</td></tr>
+          <tr><td>Satzverlust</td><td>0,50 € pro Satz</td><td>Zahlt jeder Spieler einzeln</td></tr>
+          <tr><td>Duschgel, Deo, Handtuch vergessen</td><td>1 €</td><td>Training und Spiel</td></tr>
+          <tr><td>Trikot, Hose, Schuhe vergessen</td><td>30 €</td><td>Spiel; pro Stück, Schuhe als Paar</td></tr>
+          <tr><td>Ausrüstung vergessen</td><td>3 €</td><td>Spiel</td></tr>
+          <tr><td>Sachen liegen lassen (hinterhergetragen)</td><td>Wie Vergessen der Sache</td><td>Sonstige Sachen 1 € pro Teil, Wertsachen 10 €</td></tr>
+          <tr><td>Fremde Sachen versehentlich eingepackt</td><td>Wie Liegenlassen</td><td>Zahlt, wer eingepackt hat</td></tr>
+          <tr><td>Individuelle Aufgabe nicht erledigt</td><td>2 €</td><td>z. B. Bälle vergessen</td></tr>
+          <tr><td>Dresscode missachtet</td><td>3 €</td><td>Pro unpassendem Kleidungsstück</td></tr>
+          <tr><td>Besprechung stören</td><td>3 €</td><td>Handy, Furzen, Rülpsen, unnötige Störung</td></tr>
+          <tr><td>In die Dusche pinkeln</td><td>3 €</td><td>Straffrei nur direkt in den Abfluss</td></tr>
+          <tr><td>Gelbe Karte</td><td>bis 20 €</td><td>Höhe per Mannschaftsumfrage</td></tr>
+          <tr><td>Rote Karte</td><td>50 €</td><td></td></tr>
+          <tr><td>Vor dem Anstoßen getrunken</td><td>Nächste Runde</td><td>Siehe Getränkerunde</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="kat-grid">
+      <div>
+        <h3>Hinterhergetragen heißt</h3>
+        <ul>
+          <li>Man hat den Großteil seiner Sachen schon mitgenommen, und etwas bleibt liegen.</li>
+          <li>Man verlässt einen Raum, und es ist nicht klar, dass man zurückkommt.</li>
+          <li>Zur Besprechung nach dem Spiel sind die eigenen Sachen nicht von der Bank geholt.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Zeiten und Treffpunkte</h3>
+        <ul>
+          <li>Pünktlich: Training umgezogen und bereit, Spiel am Treffpunkt.</li>
+          <li>Treffpunkt auswärts vor der Haustür oder wie vereinbart, Heimspiel in der Hütte bzw. Halle.</li>
+          <li>Verspätung spätestens 30 min vorher melden, sonst volle Strafe.</li>
+          <li>Es zählt die Uhr des Kassenwarts, auch bei WhatsApp. Zu spät ab der ersten angebrochenen Minute, auch für den Kassenwart.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Getränkerunde</h3>
+        <ul>
+          <li>Getrunken wird erst nach dem gemeinsamen Anstoßen. Wer früher trinkt, zahlt die nächste Runde, sonst den Betrag in die Kasse.</li>
+          <li>Wer beim Austeilen fehlt: zwei Warnrufe im Abstand von 1 min, danach 1 €/min.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Zahlung und Schulden</h3>
+        <ul>
+          <li>Jeder muss mindestens einmal im Monat schuldenfrei sein.</li>
+          <li>Wer einen ganzen Monat nie schuldenfrei war, dem werden die Schulden verdoppelt.</li>
+          <li>Wer mehr einzahlt, hat Guthaben. Neue Strafen werden damit verrechnet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>Geführt von Andi (Kassenwart). Alle Beträge in Euro.</footer>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const n = (v) => Number(v) || 0;
+  const eur = (v) => n(v).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const signiert = (v) => (n(v) > 0 ? '+' : n(v) < 0 ? '−' : '') + eur(Math.abs(n(v)));
+  const datum = (s) => { if (!s) return '–'; const [y, m, d] = String(s).split('-'); return d && m && y ? `${d}.${m}.${y}` : String(s); };
+  const heute = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const monatsendeNach = (iso) => { const [y, m] = iso.split('-').map(Number); const e = new Date(Date.UTC(y, m + 1, 0)); return e.toISOString().slice(0, 10); };
+  const zelle = (text, cls) => { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; return td; };
+
+  // Aus dem Buchungsverlauf alles Weitere ableiten: Stand je Spieler, Fristen, Kasse.
+  function auswerten(buchungen) {
+    const sortiert = [...buchungen].sort((a, b) => n(a.nr) - n(b.nr));
+    const spieler = new Map();
+    let kasse = 0, kasseDatum = null;
+    for (const b of sortiert) {
+      kasse = n(b.kasse); kasseDatum = b.datum;
+      if (b.konto == null || b.spieler === 'Mannschaft') continue;
+      const p = spieler.get(b.spieler) || { name: b.spieler, stand: 0, aktualisiert: null, schuldenfrei: null, erste: b.datum };
+      p.stand = Math.round((p.stand + n(b.konto)) * 100) / 100;
+      p.aktualisiert = b.datum;
+      if (p.stand <= 0) p.schuldenfrei = b.datum;
+      spieler.set(b.spieler, p);
+    }
+    const liste = [...spieler.values()].map((p) => ({
+      ...p,
+      schulden: p.stand > 0 ? p.stand : 0,
+      guthaben: p.stand < 0 ? -p.stand : 0,
+      frist: p.stand > 0 ? monatsendeNach(p.schuldenfrei || p.erste) : null
+    }));
+    const guthaben = liste.reduce((s, p) => s + p.guthaben, 0);
+    const schulden = liste.reduce((s, p) => s + p.schulden, 0);
+    return { liste, kasse, kasseDatum, guthaben, schulden, netto: kasse - guthaben + schulden, sortiert };
+  }
+
+  function zeichneUebersicht(a) {
+    const schuldner = a.liste.filter((p) => p.schulden > 0).length;
+    $('lead').textContent = schuldner === 0
+      ? `Niemand hat offene Schulden. Stand: ${datum(a.kasseDatum)}`
+      : `${schuldner} ${schuldner === 1 ? 'Spieler hat' : 'Spieler haben'} offene Schulden, zusammen ${eur(a.schulden)}. Stand: ${datum(a.kasseDatum)}`;
+    $('bargeld').textContent = eur(a.kasse);
+    $('bargeld-datum').textContent = datum(a.kasseDatum);
+    $('netto').textContent = eur(a.netto);
+    $('netto-datum').textContent = datum(a.kasseDatum);
+    $('guthaben').textContent = eur(a.guthaben);
+    $('schulden').textContent = eur(a.schulden);
+    const h = heute();
+    const zeilen = [...a.liste].sort((x, y) => (y.schulden - y.guthaben) - (x.schulden - x.guthaben));
+    $('spieler-tabelle').replaceChildren(...zeilen.map((p) => {
+      const tr = document.createElement('tr');
+      tr.className = p.schulden > 0 ? 'row-debt' : p.guthaben > 0 ? 'row-credit' : '';
+      const name = document.createElement('td');
+      const dot = document.createElement('span'); dot.className = 'dot';
+      name.append(dot, document.createTextNode(p.name));
+      const fr = p.frist ? zelle(datum(p.frist) + (p.frist < h ? ' · überfällig' : ''), p.frist < h ? 'late' : '') : zelle('–', 'empty');
+      tr.append(name,
+        zelle(eur(p.schulden), 'num ' + (p.schulden > 0 ? 'debt' : 'empty')),
+        zelle(eur(p.guthaben), 'num ' + (p.guthaben > 0 ? 'credit' : 'empty')),
+        fr,
+        zelle(datum(p.aktualisiert)));
+      return tr;
+    }));
+  }
+
+  function zeichneVerlauf(a) {
+    const sel = $('verlauf-filter');
+    const namen = a.liste.map((p) => p.name).sort((x, y) => x.localeCompare(y, 'de'));
+    namen.forEach((nm) => sel.append(new Option('Schuldenverlauf ' + nm, nm)));
+    const fuellen = () => {
+      const f = sel.value;
+      const zeilen = a.sortiert
+        .filter((b) => !f || (f === '__kasse' ? n(b.kasse_delta) !== 0 : b.spieler === f))
+        .slice().reverse();
+      $('verlauf-tabelle').replaceChildren(...zeilen.map((b) => {
+        const tr = document.createElement('tr');
+        const k = b.konto == null ? null : n(b.konto);
+        const s = b.stand == null ? null : n(b.stand);
+        const kd = n(b.kasse_delta);
+        tr.append(
+          zelle(datum(b.datum)),
+          zelle(String(b.spieler)),
+          zelle(String(b.buchung), 'text'),
+          k == null ? zelle('–', 'num empty') : zelle(signiert(k), 'num ' + (k > 0 ? 'debt' : 'credit')),
+          s == null ? zelle('–', 'num empty') : zelle(signiert(s), 'num ' + (s > 0 ? 'debt' : s < 0 ? 'credit' : 'empty')),
+          kd === 0 ? zelle('–', 'num empty') : zelle(signiert(kd), 'num ' + (kd > 0 ? 'credit' : 'debt')),
+          zelle(eur(b.kasse), 'num'));
+        return tr;
+      }));
+    };
+    sel.addEventListener('change', fuellen);
+    fuellen();
+  }
+
+  // Menü
+  const ansichten = ['uebersicht', 'verlauf', 'strafenkatalog'];
+  const knopf = $('menu-knopf'), liste = $('menu-liste');
+  const menuZu = () => { liste.hidden = true; knopf.setAttribute('aria-expanded', 'false'); knopf.setAttribute('aria-label', 'Menü öffnen'); };
+  const zeige = (id) => {
+    if (!ansichten.includes(id)) id = 'uebersicht';
+    ansichten.forEach((v) => { $(v).hidden = v !== id; });
+    liste.querySelectorAll('[data-ziel]').forEach((b) => b.setAttribute('aria-current', b.dataset.ziel === id ? 'page' : 'false'));
+  };
+  knopf.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (knopf.getAttribute('aria-expanded') === 'true') { menuZu(); return; }
+    liste.hidden = false; knopf.setAttribute('aria-expanded', 'true'); knopf.setAttribute('aria-label', 'Menü schließen');
+  });
+  liste.querySelectorAll('[data-ziel]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.ziel;
+    history.replaceState(null, '', id === 'uebersicht' ? location.pathname : '#' + id);
+    zeige(id); menuZu(); knopf.focus(); window.scrollTo(0, 0);
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('#menu')) menuZu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menuZu(); });
+  window.addEventListener('hashchange', () => zeige(location.hash.slice(1)));
+  zeige(location.hash.slice(1));
+
+  fetch('buchungen.json', { cache: 'no-store' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((daten) => { const a = auswerten(daten); zeichneUebersicht(a); zeichneVerlauf(a); })
+    .catch(() => {
+      $('lead').textContent = 'Der Kassenstand konnte nicht geladen werden. Bitte die Seite neu laden.';
+      $('lead').className = 'lead error';
+    });
+})();
+</script>
+</body>
+</html>
