@@ -7,7 +7,7 @@ Website: https://tvv-mannschaftskasse.netlify.app (Netlify baut bei jeder Änder
 Nur `buchungen.json` ändern: **eine neue Zeile ans Ende** der Liste hängen. Alles andere (Spielerstände, Kassenbestand, Netto, Fristen, „zuletzt aktualisiert“) rechnet die Seite selbst.
 
 ```json
-{"nr":33,"datum":"2026-12-05","spieler":"Maurer","buchung":"Dresscode","art":"Strafe","konto":3,"stand":6,"kasse_delta":0,"kasse":362.45}
+{"nr":45,"datum":"2026-12-05","spieler":"Maurer","buchung":"Dresscode","art":"Strafe","konto":3,"stand":6,"kasse_delta":0,"kasse":362.45}
 ```
 
 | Feld | Bedeutung |
@@ -16,7 +16,7 @@ Nur `buchungen.json` ändern: **eine neue Zeile ans Ende** der Liste hängen. Al
 | `datum` | `JJJJ-MM-TT` |
 | `spieler` | Andi, Bengsch, JJ, Jaro, Kilpper, Maurer, Michi, Tim – oder `Mannschaft` für Ausgaben der Kasse |
 | `buchung` | kurzer Text |
-| `art` | `Strafe`, `Zahlung`, `Ausgabe`, `Auslage`, `Übertrag` |
+| `art` | `Strafe`, `Zahlung`, `Ausgabe`, `Auslage`, `Anfangsbestand` (nur Zeile 1, mit `start` = Startstände je Spieler) |
 | `konto` | Änderung am Spielerkonto: Strafe positiv, Zahlung/Auslage negativ; bei `Mannschaft` `null` |
 | `stand` | Stand des Spielers **nach** der Buchung (+ Schulden, − Guthaben); bei `Mannschaft` `null` |
 | `kasse_delta` | was in die Kasse kam (+) oder rausging (−), sonst `0` |

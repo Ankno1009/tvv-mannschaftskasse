@@ -131,7 +131,7 @@ footer { color: var(--muted); font-size: .8rem; }
   <section class="view" id="verlauf" hidden>
     <div>
       <h2>Verlauf</h2>
-      <p class="note">Alle Buchungen seit Hallenstart, neueste oben. Konto: + neue Schulden, − Zahlung oder Guthaben. Stand danach: + Schulden, − Guthaben. Kasse: was tatsächlich in die Kasse kam oder rausging.</p>
+      <p class="note">Alle Buchungen der Hallensaison 26/27, neueste oben, ganz unten der Anfangsbestand. Konto: + neue Schulden, − Zahlung oder Guthaben. Stand danach: + Schulden, − Guthaben. Kasse: was tatsächlich in die Kasse kam oder rausging.</p>
     </div>
     <div class="filterrow">
       <label for="verlauf-filter">Anzeigen</label>
@@ -235,6 +235,12 @@ footer { color: var(--muted); font-size: .8rem; }
     let kasse = 0, kasseDatum = null;
     for (const b of sortiert) {
       kasse = n(b.kasse); kasseDatum = b.datum;
+      if (b.start && typeof b.start === 'object') {
+        for (const [name, wert] of Object.entries(b.start)) {
+          const s = Math.round(n(wert) * 100) / 100;
+          spieler.set(name, { name, stand: s, aktualisiert: b.datum, schuldenfrei: s <= 0 ? b.datum : null, erste: b.datum });
+        }
+      }
       if (b.konto == null || b.spieler === 'Mannschaft') continue;
       const p = spieler.get(b.spieler) || { name: b.spieler, stand: 0, aktualisiert: null, schuldenfrei: null, erste: b.datum };
       p.stand = Math.round((p.stand + n(b.konto)) * 100) / 100;
