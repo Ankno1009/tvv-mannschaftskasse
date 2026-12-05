@@ -53,5 +53,7 @@
 {"nr": 52, "datum": "2026-12-05", "spieler": "Michi", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": 2.5, "kasse_delta": 0, "kasse": 350.95},
 {"nr": 53, "datum": "2026-12-05", "spieler": "Tim", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": -47.5, "kasse_delta": 0, "kasse": 350.95},
 {"nr": 54, "datum": "2026-12-05", "spieler": "JJ", "buchung": "Aus der Kasse genommen", "art": "Auslage", "konto": 2.5, "stand": 0.5, "kasse_delta": -2.5, "kasse": 348.45},
-{"nr": 55, "datum": "2026-12-05", "spieler": "Maurer", "buchung": "Falscher Dresscode", "art": "Strafe", "konto": 3, "stand": 8.5, "kasse_delta": 0, "kasse": 348.45}
+{"nr": 55, "datum": "2026-12-05", "spieler": "Maurer", "buchung": "Falscher Dresscode", "art": "Strafe", "konto": 3, "stand": 8.5, "kasse_delta": 0, "kasse": 348.45},
+{"nr": 56, "datum": "2026-12-05", "spieler": "JJ", "buchung": "Zahlung", "art": "Zahlung", "konto": -5, "stand": -4.5, "kasse_delta": 5, "kasse": 353.45},
+{"nr": 57, "datum": "2026-12-05", "spieler": "Michi", "buchung": "Zahlung", "art": "Zahlung", "konto": -10, "stand": -7.5, "kasse_delta": 10, "kasse": 363.45}
 ]
