@@ -56,5 +56,7 @@
 {"nr": 55, "datum": "2026-12-05", "spieler": "Maurer", "buchung": "Falscher Dresscode (3 Kleidungsstücke)", "art": "Strafe", "konto": 9, "stand": 14.5, "kasse_delta": 0, "kasse": 348.45},
 {"nr": 56, "datum": "2026-12-05", "spieler": "JJ", "buchung": "Zahlung", "art": "Zahlung", "konto": -5, "stand": -4.5, "kasse_delta": 5, "kasse": 353.45},
 {"nr": 57, "datum": "2026-12-05", "spieler": "Michi", "buchung": "Zahlung", "art": "Zahlung", "konto": -10, "stand": -7.5, "kasse_delta": 10, "kasse": 363.45},
-{"nr": 58, "datum": "2026-12-05", "spieler": "Tim", "buchung": "Sache hinterhergetragen", "art": "Strafe", "konto": 1, "stand": -46.5, "kasse_delta": 0, "kasse": 363.45}
+{"nr": 58, "datum": "2026-12-05", "spieler": "Tim", "buchung": "Sache hinterhergetragen", "art": "Strafe", "konto": 1, "stand": -46.5, "kasse_delta": 0, "kasse": 363.45},
+{"nr": 59, "datum": "2026-12-11", "spieler": "Kilpper", "buchung": "Duschgel vergessen", "art": "Strafe", "konto": 1, "stand": -2.5, "kasse_delta": 0, "kasse": 363.45},
+{"nr": 60, "datum": "2026-12-11", "spieler": "Michi", "buchung": "Duschgel hinterhergetragen", "art": "Strafe", "konto": 1, "stand": -6.5, "kasse_delta": 0, "kasse": 363.45}
 ]
