@@ -58,5 +58,17 @@
 {"nr": 57, "datum": "2026-12-05", "spieler": "Michi", "buchung": "Zahlung", "art": "Zahlung", "konto": -10, "stand": -7.5, "kasse_delta": 10, "kasse": 363.45},
 {"nr": 58, "datum": "2026-12-05", "spieler": "Tim", "buchung": "Sache hinterhergetragen", "art": "Strafe", "konto": 1, "stand": -46.5, "kasse_delta": 0, "kasse": 363.45},
 {"nr": 59, "datum": "2026-12-11", "spieler": "Kilpper", "buchung": "Duschgel vergessen", "art": "Strafe", "konto": 1, "stand": -2.5, "kasse_delta": 0, "kasse": 363.45},
-{"nr": 60, "datum": "2026-12-11", "spieler": "Michi", "buchung": "Duschgel hinterhergetragen", "art": "Strafe", "konto": 1, "stand": -6.5, "kasse_delta": 0, "kasse": 363.45}
+{"nr": 60, "datum": "2026-12-11", "spieler": "Michi", "buchung": "Duschgel hinterhergetragen", "art": "Strafe", "konto": 1, "stand": -6.5, "kasse_delta": 0, "kasse": 363.45},
+{"nr": 61, "datum": "2026-12-12", "spieler": "Maurer", "buchung": "Falscher Dresscode", "art": "Strafe", "konto": 3, "stand": 17.5, "kasse_delta": 0, "kasse": 363.45},
+{"nr": 62, "datum": "2026-12-12", "spieler": "Maurer", "buchung": "Zahlung", "art": "Zahlung", "konto": -20, "stand": -2.5, "kasse_delta": 20, "kasse": 383.45},
+{"nr": 63, "datum": "2026-12-12", "spieler": "Mannschaft", "buchung": "Verpflegung Spieltag", "art": "Ausgabe", "konto": null, "stand": null, "kasse_delta": -16, "kasse": 367.45},
+{"nr": 64, "datum": "2026-12-12", "spieler": "Mannschaft", "buchung": "Getränke", "art": "Ausgabe", "konto": null, "stand": null, "kasse_delta": -21.5, "kasse": 345.95},
+{"nr": 65, "datum": "2026-12-12", "spieler": "Kilpper", "buchung": "Duschgel vergessen", "art": "Strafe", "konto": 1, "stand": -1.5, "kasse_delta": 0, "kasse": 345.95},
+{"nr": 66, "datum": "2026-12-12", "spieler": "Andi", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": 1.0, "kasse_delta": 0, "kasse": 345.95},
+{"nr": 67, "datum": "2026-12-12", "spieler": "Bengsch", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": 2.5, "kasse_delta": 0, "kasse": 345.95},
+{"nr": 68, "datum": "2026-12-12", "spieler": "JJ", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": -2.0, "kasse_delta": 0, "kasse": 345.95},
+{"nr": 69, "datum": "2026-12-12", "spieler": "Jaro", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": 2.5, "kasse_delta": 0, "kasse": 345.95},
+{"nr": 70, "datum": "2026-12-12", "spieler": "Kilpper", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": 1.0, "kasse_delta": 0, "kasse": 345.95},
+{"nr": 71, "datum": "2026-12-12", "spieler": "Maurer", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": 0.0, "kasse_delta": 0, "kasse": 345.95},
+{"nr": 72, "datum": "2026-12-12", "spieler": "Michi", "buchung": "Satzverluste", "art": "Strafe", "konto": 2.5, "stand": -4.0, "kasse_delta": 0, "kasse": 345.95}
 ]
